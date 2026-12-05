@@ -1,0 +1,10 @@
+{
+  "name": "weather-station-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js and Express Weather Station System for Full Stack Development Assignment 4",
+  "main": "index.js",
+  "scripts": { "start": "node index.js", "dev": "node --watch index.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2" }
+}

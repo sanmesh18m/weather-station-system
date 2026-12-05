@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a1c"><meta name="description" content="Weather station observation dashboard built with Node.js and Express.">
+  <title>Atmos — Weather Station</title><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar"><a class="brand" href="/"><span class="mark">☼</span><span>atmos<span class="accent">.</span></span></a><p class="eyebrow">WORKSPACE</p>
+    <nav><a class="active" href="#overview">◫ &nbsp; Overview</a><a href="#readings">▤ &nbsp; Readings</a><a href="#add-reading">＋ &nbsp; Add observation</a></nav>
+    <div class="side-bottom"><div class="status"><span class="dot"></span> SERVER STATUS<strong>Operational</strong><small>Express API · <span id="apiStatus">Checking…</span></small></div><div class="user"><span class="avatar">WS</span><span><b>Weather Station</b><small>Student project</small></span></div></div>
+  </aside>
+  <main id="overview" class="main">
+    <header class="topbar"><span>Workspace <i>/</i> <b>Overview</b></span><span class="online">● SYSTEM ONLINE <span id="todayDate"></span></span></header>
+    <section class="heading"><div><p class="eyebrow">YOUR WEATHER, AT A GLANCE</p><h1>Weather overview<span class="accent">.</span></h1><p class="muted">Monitor conditions and track station observations.</p></div><a class="button" href="#add-reading">＋ Add observation</a></section>
+    <section class="hero"><div class="hero-content"><p class="eyebrow">☀ &nbsp; LATEST OBSERVATION <span id="latestTime"></span></p><div class="hero-line"><div class="hero-temp" id="heroTemp">28.4<span>°</span></div><div><div class="weather-symbol" id="heroSymbol">◒</div><b id="heroCondition">Partly Cloudy</b><small id="heroLocation">Alandi, Pune</small></div></div><p class="hero-station">⌖ &nbsp; <span id="heroStation">Alandi Main</span> &nbsp; / &nbsp; Weather station</p></div><div class="hero-side"><div><small>FEELS LIKE</small><strong id="feelsLike">30.1°C</strong><small>Estimated from conditions</small></div><div><small>OBSERVATION ID</small><strong class="id" id="observationId">—</strong><small>Most recent record</small></div></div><div class="hero-footer">Station data is manually submitted for this assignment demo. <span>LAST UPDATED &nbsp;<b id="lastUpdated">—</b></span></div></section>
+    <section class="metrics">
+      <article class="metric"><small>TEMPERATURE</small><span class="metric-icon orange">♨</span><strong id="metricTemp">28.4<span>°C</span></strong><p>Latest station reading</p></article>
+      <article class="metric"><small>HUMIDITY</small><span class="metric-icon blue">％</span><strong id="metricHumidity">62<span>%</span></strong><p>Relative air moisture</p></article>
+      <article class="metric"><small>WIND SPEED</small><span class="metric-icon green">↝</span><strong id="metricWind">8.2<span>km/h</span></strong><p>Surface wind speed</p></article>
+      <article class="metric"><small>TOTAL READINGS</small><span class="metric-icon purple">▤</span><strong id="metricReadings">04</strong><p>Observations in this session</p></article>
+    </section>
+    <section class="content">
+      <section class="panel" id="readings"><div class="panel-head"><div><p class="eyebrow">STATION LOG</p><h2>Recent readings</h2></div><span class="count" id="tableCount">— RECORDS</span></div><div class="table-wrap"><table><thead><tr><th>STATION</th><th>TEMPERATURE</th><th>CONDITION</th><th>HUMIDITY</th><th>TIME</th><th></th></tr></thead><tbody id="readingsBody"><tr><td colspan="6" class="empty">Loading station readings…</td></tr></tbody></table></div><div class="panel-foot"><span>Showing latest observations</span><span class="source">✓ Express API connected</span></div></section>
+      <section class="panel form-panel" id="add-reading"><div class="panel-head"><div><p class="eyebrow">NEW DATA POINT</p><h2>Add observation</h2></div><span class="plus">＋</span></div><p class="muted intro">Enter the latest measurements from your weather station.</p>
+        <form id="readingForm" action="/readings" method="POST" novalidate>
+          <div class="field-row"><label class="field"><span>STATION NAME <b>*</b></span><input name="station" id="station" placeholder="e.g. Campus North" maxlength="40" required><small data-error="station"></small></label><label class="field"><span>LOCATION <b>*</b></span><input name="location" id="location" placeholder="e.g. Pune, MH" maxlength="60" required><small data-error="location"></small></label></div>
+          <div class="field-row"><label class="field"><span>TEMPERATURE (°C) <b>*</b></span><input type="number" name="temperature" id="temperature" step="0.1" min="-50" max="60" placeholder="28.4" required><small data-error="temperature"></small></label><label class="field"><span>HUMIDITY (%) <b>*</b></span><input type="number" name="humidity" id="humidity" min="0" max="100" step="1" placeholder="62" required><small data-error="humidity"></small></label></div>
+          <div class="field-row"><label class="field"><span>WIND SPEED (KM/H) <b>*</b></span><input type="number" name="windSpeed" id="windSpeed" min="0" max="300" step="0.1" placeholder="8.2" required><small data-error="windSpeed"></small></label><label class="field"><span>WEATHER CONDITION <b>*</b></span><select name="condition" id="condition" required><option value="">Select condition</option><option>Sunny</option><option>Partly Cloudy</option><option>Cloudy</option><option>Overcast</option><option>Light Rain</option><option>Rainy</option><option>Thunderstorm</option><option>Foggy</option><option>Snowy</option><option>Windy</option></select><small data-error="condition"></small></label></div>
+          <label class="field"><span>NOTES <em>OPTIONAL · MAX 200 CHARACTERS</em></span><textarea name="notes" id="notes" rows="2" maxlength="200" placeholder="Add a short note about this observation…"></textarea><small data-error="notes"></small></label>
+          <p id="formMessage" class="form-message" role="status"></p><button class="submit" type="submit"><span>Save observation</span><b>↗</b></button><p class="footnote">ⓘ &nbsp; Fields marked * are required. Values are checked on the server.</p>
+        </form>
+      </section>
+    </section>
+    <footer class="footer"><span>ATMOS WEATHER STATION · FULL STACK DEVELOPMENT ASSIGNMENT 04</span><span>Built with Node.js + Express.js</span></footer>
+  </main>
+</div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body></html>
