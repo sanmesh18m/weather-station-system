@@ -1,4 +1,4 @@
-# Atmos Weather Station — Assignment 4
+# Atmos Weather Station 
 
 A responsive weather station dashboard built using **Node.js and Express.js**. It demonstrates Express routing, middleware, request/response handling, static files, form processing, server-side validation, API error handling, and deployment on Vercel.
 
